@@ -21,7 +21,7 @@
   const theme = $('#theme'), face = () => { theme.textContent = root.classList.contains('night') ? '🌙' : '☀️'; };
   if (store('look') === 'night') root.classList.add('night');
   theme.addEventListener('click', e => themeSpread(e, () => { store('look', root.classList.toggle('night') ? 'night' : 'day'); face(); queue(); }));
-  if ((store('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on')) === 'off') root.classList.add('calm');
+  if (store('motion') === 'off') root.classList.add('calm'); // moving by default on every device; the footer switch turns it off
   const sw = $('#motion'), label = () => { sw.textContent = 'Animations: ' + (calm() ? 'off' : 'on'); };
   sw.addEventListener('click', () => { store('motion', root.classList.toggle('calm') ? 'off' : 'on'); label(); });
   face(); label(); $('#copyear').textContent = new Date().getFullYear();

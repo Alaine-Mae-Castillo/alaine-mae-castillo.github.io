@@ -1,7 +1,7 @@
 (() => {
   const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], root = document.documentElement;
   const desk = $('#desk'), cam = $('#cam'), detail = $('#detail'), held = $('#held'), sheet = $('#sheet'), booking = $('#booking'), SITE = window.SITE || {};
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // no drifting with the mouse; the planner still opens, because the visitor asked for it
+  const still = () => document.documentElement.classList.contains('calm'); // footer switch: no drifting with the mouse; the planner still opens, because the visitor asked for it
   let open = false, page = 1, timer;
 
   // Leather grain, drawn once
@@ -31,7 +31,7 @@
   $('#shut').addEventListener('click', () => setOpen(false));
   $$('[data-page]').forEach(b => b.addEventListener('click', () => { page = +b.dataset.page; place(true); }));
   addEventListener('resize', () => place());
-  if (!still) desk.addEventListener('pointermove', e => {
+  desk.addEventListener('pointermove', e => { if (still()) return;
     if (e.pointerType !== 'mouse' || dragging) return;
     cam.style.setProperty('--mx', ((e.clientX / innerWidth - .5) * (open ? 5 : 11)).toFixed(2)); cam.style.setProperty('--my', ((.5 - e.clientY / innerHeight) * (open ? 4 : 9)).toFixed(2));
   });
