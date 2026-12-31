@@ -38,7 +38,7 @@ h1,h2{font-family:Chonburi,serif;font-weight:400;line-height:1.1;text-wrap:balan
 .leaf{position:absolute;left:0;top:0;width:480px;height:640px;transform-style:preserve-3d}
 .base::before{content:"";position:absolute;inset:-9px -11px -9px 0;border-radius:4px 20px 20px 4px;background:var(--deep);box-shadow:1px 2px 0 #0b271f,2px 4px 0 #0b271f,3px 7px 0 #0b271f,-26px 40px 46px rgba(105,30,45,.42),-8px 12px 14px rgba(105,30,45,.34)}
 .base .page{box-shadow:1px 1px 0 #e7ddd8,2px 2px 0 #fff,3px 3px 0 #e2d7d2,4px 4px 0 #fff,5px 5px 0 #dccfca}
-.base{transform:translateZ(0)}.base.top{transform:translateZ(14px)}
+.base{transform:translateZ(0)}.open .base.top{transform:translateZ(14px)} /* only while open, or it hides the cover */
 .lid{transform:translateZ(8px);transform-origin:0 50%;transition:transform 1.5s cubic-bezier(.55,.05,.25,1)}
 .open .lid{transform:translateZ(8px) rotateY(-180deg)}
 .page{position:absolute;inset:0;background:radial-gradient(circle,#cfd8d2 1.1px,transparent 1.5px) 10px 10px/20px 20px,var(--paper)}
