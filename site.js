@@ -6,7 +6,7 @@
   // Day and night, spreading out from the button
     let spreading = null;
     function themeSpread(e, change) {
-      if (!document.startViewTransition) return change();
+      if (!document.startViewTransition || calm()) return change();
       if (spreading) spreading.skipTransition();
       const r = e.currentTarget.getBoundingClientRect(), root = document.documentElement;
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -21,7 +21,7 @@
   const theme = $('#theme'), face = () => { theme.textContent = root.classList.contains('night') ? '🌙' : '☀️'; };
   if (store('look') === 'night') root.classList.add('night');
   theme.addEventListener('click', e => themeSpread(e, () => { store('look', root.classList.toggle('night') ? 'night' : 'day'); face(); queue(); }));
-  if (store('motion') === 'off') root.classList.add('calm');
+  if ((store('motion') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on')) === 'off') root.classList.add('calm');
   const sw = $('#motion'), label = () => { sw.textContent = 'Animations: ' + (calm() ? 'off' : 'on'); };
   sw.addEventListener('click', () => { store('motion', root.classList.toggle('calm') ? 'off' : 'on'); label(); });
   face(); label(); $('#copyear').textContent = new Date().getFullYear();

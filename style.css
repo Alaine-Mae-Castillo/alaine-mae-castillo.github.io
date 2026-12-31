@@ -45,12 +45,10 @@ h1,h2{font-family:Chonburi,serif;font-weight:400;line-height:1.1;text-wrap:balan
 .right{border-radius:0 13px 13px 0;transform:translateZ(1px);isolation:isolate} /* its own layer, or the lower pieces cannot be grabbed */
 .right::before,.left::before{content:"";position:absolute;top:0;bottom:0;width:70px;pointer-events:none}
 .right::before{left:0;background:linear-gradient(90deg,rgba(60,30,30,.24),transparent)}
-.left{transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px 0 0 13px;box-shadow:0 0 0 0 transparent}
+.left{transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px 0 0 13px}
 .left::before{right:0;background:linear-gradient(270deg,rgba(60,30,30,.24),transparent)}
-.left::after{content:"";position:absolute;z-index:-1;inset:-9px 0 -9px -11px;border-radius:20px 4px 4px 20px;background:var(--deep)}
 .left{transform-style:flat;isolation:isolate}
 .js .left{background:radial-gradient(circle,#cfd8d2 1.1px,transparent 1.5px) 10px 10px/20px 20px,var(--paper);box-shadow:-11px 0 0 -2px var(--deep),0 9px 0 -2px var(--deep),0 -9px 0 -2px var(--deep),-9px 7px 0 -1px var(--deep),-9px -7px 0 -1px var(--deep),0 34px 44px rgba(105,30,45,.4)}
-.js .left::after{display:none}
 .cover{position:absolute;inset:-9px -11px -9px 0;border-radius:4px 20px 20px 4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;text-align:center;
   background:linear-gradient(112deg,rgba(255,255,255,.17),transparent 42%,rgba(0,0,0,.24)),var(--grain),var(--cover);background-blend-mode:normal,soft-light,normal;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset -3px -3px 5px rgba(0,0,0,.3)}
 .cover::before{content:"";position:absolute;inset:30px 62px 30px 44px;border:1.5px solid var(--foil);border-radius:12px;opacity:.75}
@@ -134,7 +132,8 @@ dt span{display:block;font-weight:500;color:var(--rose);font-size:1rem}dd{margin
 .wait{margin:1rem 0;padding:1rem 1.1rem;background:#fbe3e6;border-radius:4px}
 #booking[open]{position:fixed;inset:0;width:100%;height:100%;padding:4rem clamp(.6rem,5vw,4.5rem) clamp(.6rem,3vw,2.5rem)}
 #bookX{position:absolute;top:1rem;right:clamp(.6rem,5vw,4.5rem)}
-#bookBody{height:100%;max-width:76rem;margin:auto;background:#fff;border-radius:8px;overflow:hidden;color-scheme:light}#bookBody iframe{width:100%;height:100%;border:0}
+#bookBody{display:flex;flex-direction:column;height:100%;max-width:76rem;margin:auto;background:#fff;border-radius:8px;overflow:hidden;color-scheme:light}#bookBody iframe{flex:1;width:100%;min-height:0;border:0}
+.slow{padding:.7rem 1rem;background:#fbe3e6;font-size:.95rem;text-align:center}
 #bookBody .wait{margin:2rem;font-size:1.1rem}
 
 @media (max-width:760px){

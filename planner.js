@@ -14,7 +14,6 @@
   $('.cal b').textContent = now.toLocaleDateString('en', { month: 'long', year: 'numeric' });
   $('.cal em').innerHTML = [...'SMTWTFS'].map(d => `<span>${d}</span>`).join('') + '<span></span>'.repeat(new Date(y, m, 1).getDay())
     + Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => `<span${i + 1 === now.getDate() ? ' class="now"' : ''}>${i + 1}</span>`).join('');
-  $('.loyalty em').innerHTML = ['Fu', 'Sa', 'Fi', 'Ex', 'Of', 'Go', 'Cl', '', '', ''].map(t => `<span${t ? '' : ' class="free"'}>${t}</span>`).join('');
 
   // Camera
   const place = moving => {
@@ -76,7 +75,7 @@
   };
   const step = n => { const go = order[(at + n + order.length) % order.length]; pick($(`.piece[data-go="${go}"]`)); };
   $('#prev').addEventListener('click', () => step(-1)); $('#next').addEventListener('click', () => step(1)); $('#back').addEventListener('click', () => detail.close());
-  detail.addEventListener('click', e => { if (e.target === detail || e.target === held) detail.close(); });
+  detail.addEventListener('click', e => { if ((e.target === detail || e.target === held) && order[at] !== 'hello') detail.close(); }); // a stray click must not wipe a half-filled form
   detail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   detail.addEventListener('close', () => { held.replaceChildren(); from?.focus({ preventScroll: true }); });
 
@@ -87,7 +86,7 @@
   $$('[data-form]').forEach(d => { d.innerHTML = formHTML; });
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-book]')) return;
-    $('#bookBody').innerHTML = SITE.calendar ? embed(SITE.calendar.split('?')[0] + '?gv=true', 'Pick a time') : `<p class="wait">Online booking is almost ready. ${mail} and I'll send you a time.</p>`;
+    $('#bookBody').innerHTML = SITE.calendar ? `<p class="slow">My calendar can take a few seconds to open. Nothing showing? ${mail}.</p>` + embed(SITE.calendar.split('?')[0] + '?gv=true', 'Pick a time') : `<p class="wait">Online booking is almost ready. ${mail} and I'll send you a time.</p>`;
     booking.showModal();
   });
   $('#bookX').addEventListener('click', () => booking.close());
@@ -95,7 +94,7 @@
 
   // Simple view
   const show = plain => { root.classList.toggle('plain', plain); scrollTo(0, 0); dispatchEvent(new Event('resize')); };
-  $$('[data-view]').forEach(b => b.addEventListener('click', () => { show(!root.classList.contains('plain')); $(root.classList.contains('plain') ? '.brand' : '#cover').focus({ preventScroll: true }); }));
-  if (location.hash === '#simple' || location.hash.startsWith('#s-')) show(true);
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => { show(!root.classList.contains('plain')); history.replaceState(null, '', root.classList.contains('plain') ? '#simple' : location.pathname + location.search); $(root.classList.contains('plain') ? '.brand' : '#cover').focus({ preventScroll: true }); }));
+  if (location.hash) show(true); // every #link points into the simple view
   reach(); place();
 })();
