@@ -14,7 +14,7 @@
   $('.cal b').textContent = now.toLocaleDateString('en', { month: 'long', year: 'numeric' });
   $('.cal em').innerHTML = [...'SMTWTFS'].map(d => `<span>${d}</span>`).join('') + '<span></span>'.repeat(new Date(y, m, 1).getDay())
     + Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => `<span${i + 1 === now.getDate() ? ' class="now"' : ''}>${i + 1}</span>`).join('');
-  $('.loyalty em').innerHTML = ['Fu', 'Sa', 'Fi', 'Ex', 'Of', 'Go', '', '', '', ''].map(t => `<span${t ? '' : ' class="free"'}>${t}</span>`).join('');
+  $('.loyalty em').innerHTML = ['Fu', 'Sa', 'Fi', 'Ex', 'Of', 'Go', 'Cl', '', '', ''].map(t => `<span${t ? '' : ' class="free"'}>${t}</span>`).join('');
 
   // Camera
   const place = moving => {
