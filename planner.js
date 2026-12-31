@@ -26,7 +26,7 @@
     if (moving) { cam.classList.add('moving'); clearTimeout(timer); timer = setTimeout(() => cam.classList.remove('moving'), 1500); }
   };
   const reach = () => { $('#cover').inert = open; for (const q of ['#left', '#right']) $(q).inert = !open; };
-  const setOpen = v => { open = v; page = 1; desk.classList.toggle('open', v); reach(); place(true); (v ? $('#right .piece') : $('#cover')).focus({ preventScroll: true }); };
+  const setOpen = v => { open = v; page = 1; $('.base').classList.remove('top'); desk.classList.toggle('open', v); reach(); place(true); (v ? $('#right .piece') : $('#cover')).focus({ preventScroll: true }); };
   $('#cover').addEventListener('click', () => setOpen(true));
   $('#shut').addEventListener('click', () => setOpen(false));
   $$('[data-page]').forEach(b => b.addEventListener('click', () => { page = +b.dataset.page; place(true); }));
@@ -43,7 +43,7 @@
     p.addEventListener('pointerdown', e => {
       if (e.button) return;
       moved = false; sx = e.clientX; sy = e.clientY; ox = +p.style.getPropertyValue('--dx') || 0; oy = +p.style.getPropertyValue('--dy') || 0;
-      p.setPointerCapture(e.pointerId); dragging = p; p.style.zIndex = ++z; $('.base').classList.toggle('top', !!p.closest('.base'));
+      p.setPointerCapture(e.pointerId); dragging = p; p.style.zIndex = ++z; $('.base').classList.toggle('top', !!p.closest('.base') && !cam.classList.contains('moving')); // never lift the page while the cover is turning
     });
     p.addEventListener('pointermove', e => {
       if (dragging !== p) return;
